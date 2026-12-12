@@ -1192,6 +1192,12 @@ static void _UpdateUIStyle(RimeConfig* config, UI* ui, bool initialize) {
                                   style.align_type);
   _RimeGetBool(config, "style/display_tray_icon", initialize,
                style.display_tray_icon);
+  // defaults to true (shown) when the key is absent
+  Bool display_langbar_icon = True;
+  const char* langbar_key = "style/display_langbar_icon";
+  if (rime_api->config_get_bool(config, langbar_key, &display_langbar_icon) ||
+      initialize)
+    style.display_langbar_icon = !!display_langbar_icon;
   _RimeGetBool(config, "style/ascii_tip_follow_cursor", initialize,
                style.ascii_tip_follow_cursor);
   _RimeGetBool(config, "style/horizontal", initialize, style.layout_type,

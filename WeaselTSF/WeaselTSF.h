@@ -179,6 +179,7 @@ class WeaselTSF : public ITfTextInputProcessorEx,
   void _UpdateLanguageBar(weasel::Status stat);
   void _ShowLanguageBar(BOOL show);
   void _EnableLanguageBar(BOOL enable);
+  void _SyncLanguageBarIcon();
 
   BOOL _InsertText(com_ptr<ITfContext> pContext, const std::wstring& ext);
 
@@ -213,6 +214,8 @@ class WeaselTSF : public ITfTextInputProcessorEx,
   com_ptr<ITfComposition> _pComposition;
 
   com_ptr<CLangBarItemButton> _pLangBarButton;
+  // whether _pLangBarButton is registered as the visible input mode icon
+  bool _langBarIconVisible = true;
 
   com_ptr<CCandidateList> _cand;
 
