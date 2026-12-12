@@ -151,6 +151,10 @@ STDMETHODIMP WeaselTSF::ActivateEx(ITfThreadMgr* pThreadMgr,
   if (!_InitPreservedKey())
     goto ExitError;
 
+  // connect first: the session start response carries the UI style, so the
+  // language bar button is created with style/display_langbar_icon applied
+  _EnsureServerConnected();
+
   if (!_InitLanguageBar())
     goto ExitError;
 
@@ -161,8 +165,6 @@ STDMETHODIMP WeaselTSF::ActivateEx(ITfThreadMgr* pThreadMgr,
     goto ExitError;
   if (!_InitThreadFocusSink())
     goto ExitError;
-
-  _EnsureServerConnected();
 
   return S_OK;
 

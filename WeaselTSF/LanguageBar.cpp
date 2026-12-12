@@ -371,8 +371,12 @@ BOOL WeaselTSF::_InitLanguageBar() {
   if (_pThreadMgr->QueryInterface(&pLangBarItemMgr) != S_OK)
     return FALSE;
 
-  if ((_pLangBarButton = new CLangBarItemButton(this, GUID_LBI_INPUTMODE,
-                                                _cand->style())) == NULL)
+  // style/display_langbar_icon: false registers the button without
+  // GUID_LBI_INPUTMODE, so the shell won't show it as the input mode icon
+  _langBarIconVisible = _cand->style().display_langbar_icon;
+  const GUID& guid = _langBarIconVisible ? GUID_LBI_INPUTMODE : GUID_NULL;
+  _pLangBarButton = new CLangBarItemButton(this, guid, _cand->style());
+  if (_pLangBarButton == NULL)
     return FALSE;
 
   if (pLangBarItemMgr->AddItem(_pLangBarButton) != S_OK) {
@@ -380,7 +384,7 @@ BOOL WeaselTSF::_InitLanguageBar() {
     return FALSE;
   }
 
-  _pLangBarButton->Show(TRUE);
+  _pLangBarButton->Show(_langBarIconVisible);
   fRet = TRUE;
 
   return fRet;
@@ -399,7 +403,17 @@ void WeaselTSF::_UninitLanguageBar() {
   _pLangBarButton = NULL;
 }
 
+void WeaselTSF::_SyncLanguageBarIcon() {
+  if (!_pLangBarButton ||
+      _langBarIconVisible == _cand->style().display_langbar_icon)
+    return;
+  // the item GUID is fixed once added, so re-register the button
+  _UninitLanguageBar();
+  _InitLanguageBar();
+}
+
 void WeaselTSF::_UpdateLanguageBar(weasel::Status stat) {
+  _SyncLanguageBarIcon();
   if (!_pLangBarButton)
     return;
   DWORD flags;
@@ -420,7 +434,7 @@ void WeaselTSF::_UpdateLanguageBar(weasel::Status stat) {
 void WeaselTSF::_ShowLanguageBar(BOOL show) {
   if (!_pLangBarButton)
     return;
-  _pLangBarButton->Show(show);
+  _pLangBarButton->Show(show && _langBarIconVisible);
 }
 
 void WeaselTSF::_EnableLanguageBar(BOOL enable) {

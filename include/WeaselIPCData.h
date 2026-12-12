@@ -228,6 +228,7 @@ struct UIStyle {
 
   bool inline_preedit;
   bool display_tray_icon;
+  bool display_langbar_icon;
   bool ascii_tip_follow_cursor;
   bool paging_on_scroll;
   bool enhanced_position;
@@ -306,6 +307,7 @@ struct UIStyle {
         candidate_abbreviate_length(0),
         inline_preedit(false),
         display_tray_icon(false),
+        display_langbar_icon(true),
         ascii_tip_follow_cursor(false),
         paging_on_scroll(false),
         enhanced_position(false),
@@ -383,6 +385,7 @@ struct UIStyle {
         candidate_abbreviate_length != st.candidate_abbreviate_length ||
         inline_preedit != st.inline_preedit || mark_text != st.mark_text ||
         display_tray_icon != st.display_tray_icon ||
+        display_langbar_icon != st.display_langbar_icon ||
         ascii_tip_follow_cursor != st.ascii_tip_follow_cursor ||
         current_zhung_icon != st.current_zhung_icon ||
         current_ascii_icon != st.current_ascii_icon ||
@@ -507,6 +510,7 @@ void serialize(Archive& ar, weasel::UIStyle& s, const unsigned int version) {
   ar & s.client_caps;
   ar & s.baseline;
   ar & s.linespacing;
+  ar & s.display_langbar_icon;
 }
 
 template <typename Archive>
